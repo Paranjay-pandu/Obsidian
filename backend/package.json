@@ -1,0 +1,29 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Run npm run test:api for API smoke tests\"",
+    "test:api": "node scripts/api-smoke.js",
+    "test:api:ps": "powershell -ExecutionPolicy Bypass -File scripts/api-smoke.ps1",
+    "test:aptos": "node scripts/aptos-contract-test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@aptos-labs/ts-sdk": "^1.14.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "joi": "^17.13.1",
+    "mongoose": "^8.8.0"
+  }
+}

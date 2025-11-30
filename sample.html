@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background-color: #1f1f2e; color: #e0e0e0; }
+    .card { background-color: #2a2a3d; border-radius: 12px; padding: 16px; }
+    .progress-bar { height: 6px; border-radius: 3px; background-color: #4ade80; }
+    .progress-bg { height: 6px; border-radius: 3px; background-color: #555571; }
+    .btn-primary { background-color: #3b82f6; color: white; border-radius: 8px; padding: 10px 20px; font-weight: bold; }
+    .btn-primary:hover { background-color: #2563eb; }
+  </style>
+</head>
+<body class="font-sans">
+
+<div class="container mx-auto p-6">
+
+  <!-- Top Section: Account Balance + User Details -->
+  <div class="grid grid-cols-12 gap-6 mb-6">
+
+    <!-- Left: Balance Graph -->
+    <div class="col-span-8 card p-6">
+      <h2 class="text-xl font-bold mb-4">Account Balance</h2>
+      <canvas id="balanceChart" class="w-full h-64"></canvas>
+      <div class="flex justify-between mt-4">
+        <p>Equity: <span id="equity">$108,094.38</span></p>
+        <p>Profit: <span id="profit" class="text-green-500">+ $8,094.38</span></p>
+      </div>
+      <div class="mt-4 flex space-x-2">
+        <button class="btn-primary">Today</button>
+        <button class="btn-primary">Week</button>
+        <button class="btn-primary">Month</button>
+        <button class="btn-primary">Custom</button>
+      </div>
+    </div>
+
+    <!-- Right: User Details & Trading Objectives -->
+    <div class="col-span-4 space-y-6">
+
+      <!-- User Info -->
+      <div class="card p-4">
+        <h3 class="font-bold text-lg mb-2">User Details</h3>
+        <p>Account Type: <span class="font-semibold">Student</span></p>
+        <p>Phase: <span class="font-semibold">Phase 1</span></p>
+        <p>Account Size: <span class="font-semibold">$100,000</span></p>
+        <p>Start Trade Period: <span class="font-semibold">Nov 16, 2023</span></p>
+        <p>End Trade Period: <span class="font-semibold">Dec 1, 2023</span></p>
+        <p>Tier Progress: <span class="font-semibold">Student → Practitioner</span></p>
+        <p>Streak: <span class="font-semibold">3 days</span></p>
+      </div>
+
+      <!-- Trading Objectives -->
+      <div class="card p-4 space-y-3">
+        <h3 class="font-bold text-lg mb-2">Trading Objectives</h3>
+
+        <div>
+          <p>Daily Loss Limit</p>
+          <div class="progress-bg w-full"><div class="progress-bar w-[50%]"></div></div>
+          <p class="text-sm">$19,887.47 Left</p>
+        </div>
+
+        <div>
+          <p>Max Loss Limit</p>
+          <div class="progress-bg w-full"><div class="progress-bar w-[30%]"></div></div>
+          <p class="text-sm">$18,094.38 Left</p>
+        </div>
+
+        <div>
+          <p>Profit Target</p>
+          <div class="progress-bg w-full"><div class="progress-bar w-full"></div></div>
+          <p class="text-sm">$0 Left</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Section: Metrics + Transaction Bento Grid -->
+  <div class="grid grid-cols-12 gap-6">
+
+    <!-- Metrics Cards -->
+    <div class="col-span-4 space-y-4">
+      <div class="card p-4">
+        <h4 class="font-semibold">Average Win</h4>
+        <p class="text-xl font-bold text-green-500">$1,491.85</p>
+      </div>
+      <div class="card p-4">
+        <h4 class="font-semibold">Average Loss</h4>
+        <p class="text-xl font-bold text-red-500">-$2,579.27</p>
+      </div>
+      <div class="card p-4">
+        <h4 class="font-semibold">Win Ratio</h4>
+        <p class="text-xl font-bold text-white">72.73%</p>
+      </div>
+      <div class="card p-4">
+        <h4 class="font-semibold">Profit Factor</h4>
+        <p class="text-xl font-bold text-white">1.54</p>
+      </div>
+    </div>
+
+    <!-- Transaction History Bento Grid -->
+    <div class="col-span-8 card p-4">
+      <h4 class="font-bold text-lg mb-4">Transaction History</h4>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="p-4 bg-gray-700 rounded-lg">
+          <p class="font-semibold">Trade #1</p>
+          <p>APT → BTC</p>
+          <p class="text-green-500">+5%</p>
+        </div>
+        <div class="p-4 bg-gray-700 rounded-lg">
+          <p class="font-semibold">Trade #2</p>
+          <p>BTC → ETH</p>
+          <p class="text-red-500">-2%</p>
+        </div>
+        <div class="p-4 bg-gray-700 rounded-lg">
+          <p class="font-semibold">Trade #3</p>
+          <p>ETH → APT</p>
+          <p class="text-green-500">+1%</p>
+        </div>
+        <div class="p-4 bg-gray-700 rounded-lg">
+          <p class="font-semibold">Trade #4</p>
+          <p>APT → ETH</p>
+          <p class="text-green-500">+3%</p>
+        </div>
+        <div class="p-4 bg-gray-700 rounded-lg">
+          <p class="font-semibold">Trade #5</p>
+          <p>BTC → APT</p>
+          <p class="text-red-500">-1%</p>
+        </div>
+        <div class="p-4 bg-gray-700 rounded-lg">
+          <p class="font-semibold">Trade #6</p>
+          <p>ETH → BTC</p>
+          <p class="text-green-500">+4%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Challenge Button -->
+  <button id="challengeBtn" class="fixed bottom-6 right-6 bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg hover:bg-blue-700 transition">
+    Start Challenge
+  </button>
+
+</div>
+
+<script>
+  // Chart.js Balance Chart
+  const ctx = document.getElementById('balanceChart').getContext('2d');
+  const balanceChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['11/16', '11/17', '11/18', '11/19', '11/20', '11/21', '11/22'],
+      datasets: [{
+        label: 'Balance',
+        data: [100000, 102000, 104000, 105000, 103000, 101000, 108094],
+        borderColor: '#3b82f6',
+        backgroundColor: 'rgba(59,130,246,0.3)',
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { drawBorder: false } }
+      }
+    }
+  });
+
+  // Challenge Button Toggle
+  const btn = document.getElementById('challengeBtn');
+  let active = false;
+  btn.addEventListener('click', () => {
+    active = !active;
+    btn.textContent = active ? 'Stop Challenge' : 'Start Challenge';
+    btn.classList.toggle('bg-green-600', active);
+    btn.classList.toggle('bg-blue-600', !active);
+  });
+</script>
+
+</body>
+</html>
